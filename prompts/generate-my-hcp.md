@@ -19,6 +19,7 @@ The more material, the less the model has to guess. Rough order of value:
 - **READMEs and docs of your projects** — what you built, in your own words.
 - **Old bios** — conference bios, an about page, a book jacket, a speaker one-pager.
 - **Things others published about you** — interviews, press, panel descriptions.
+- **Anything describing what you sell** — a services or pricing page, a course outline, a programme description, a client-facing one-pager. Dull to hand over, and the single thing whose absence hurts most: with none of it, the "how I help" section comes out as a list of names.
 
 Anonymous drafts and half-finished notes count too. Contradictions between materials are useful — the model is told to surface them rather than pick one.
 
@@ -70,6 +71,11 @@ ahead to the next step because the current one looked easy.
 RULES THAT HOLD IN EVERY STEP
 - Never invent. A gap is cheap. An invented fact is expensive, and I
   will not catch all of them.
+- Attitude counts as fact. Do not write what I think or feel about
+  something unless I wrote it myself — "he considers that a failure",
+  "he refuses to work for anyone" are inventions even when the events
+  around them are sourced. If a characterisation is yours and not mine,
+  either cut it or mark it like any other inference.
 - Never soften what I wrote. If my material says a company failed, the
   file says it failed.
 - Materials only. Do not browse and do not use whatever you may already
@@ -239,8 +245,10 @@ encouragement. Five passes, in this order:
    be answered from this file alone? Name the missing fact, not the
    missing section.
 5. NOISE. Marketing adjectives, hedges, things repeated across sections,
-   sentences an LLM would have to guess at. Quote the ten worst lines
-   and rewrite each as one plain sentence.
+   sentences an LLM would have to guess at. Quote the worst lines — up
+   to ten — and rewrite each as one plain sentence. If there are only
+   four, give me four and say so. Do not pad the list; inventing a
+   complaint is the same failure as inventing a fact.
 
 Then a verdict in two sentences: reading only this file, could you
 answer a stranger's question about me without inventing anything? If

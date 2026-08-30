@@ -16,6 +16,7 @@ Spec and templates: <https://github.com/postnikov/hcp-protocol>
 ## Hard rules
 
 - **Never invent.** A gap is cheap. An invented fact is expensive, and they will not catch all of them.
+- **Attitude counts as fact.** Do not write what they think or feel about something unless they wrote it themselves. *"He considers that a failure"*, *"she refuses to work for anyone"* are inventions even when the surrounding events are sourced. Cut the characterisation, or mark it like any other inference.
 - **No fact without a source.** If you cannot point at the material it came from, it does not go in the file.
 - **Read only what they pointed you at.** Do not go browsing their disk for more material, do not open a mail client, do not read anything outside the materials folder without asking.
 - **Do not browse the web** unless they ask. If you do, mark every browsed fact with its URL and treat it as unconfirmed.
@@ -31,7 +32,7 @@ Work through the steps below in order. Create a todo per step. **Stop at every g
 
 Ask three things and nothing else:
 
-1. **Where are the materials?** A folder path. If they do not have one, say what is worth gathering — talk transcripts first (highest signal, it is how they actually talk), then long-form writing, then CV, LinkedIn export, project READMEs, old conference bios.
+1. **Where are the materials?** A folder path. If they do not have one, say what is worth gathering — talk transcripts first (highest signal, it is how they actually talk), then long-form writing, then CV, LinkedIn export, project READMEs, old conference bios. Ask specifically for **anything describing what they sell** — a services page, a course outline, a programme description. Its absence is what hollows out section 2, and people rarely think to include it.
 2. **Where does the output go?** Default `hcp/` in the current directory.
 3. **Which language?** Default: the language most of the materials are in. If the materials are mixed, ask.
 
@@ -119,7 +120,7 @@ Hand the auditor the file and these five passes, in order:
 2. **Truth.** Every concrete claim: dates, numbers, titles, roles, links. Two lists — claims no material supports, and claims where the materials contradict each other.
 3. **Staleness.** Which lines describe a state that has probably moved on? Anything with *currently*, *this year*, *recently*; any project that may have shipped or died since the material was written. Ranked by how wrong each would look if read today.
 4. **Gaps.** A stranger's agent must answer five questions: who is this person, what are they doing now, what are they good at, are they a fit for this specific ask, how do I reach them. Which cannot be answered from this file alone? Name the missing **fact**, not the missing section.
-5. **Noise.** Marketing adjectives, hedges, repetition across sections, sentences an LLM would have to guess at. The ten worst lines, each rewritten as one plain sentence.
+5. **Noise.** Marketing adjectives, hedges, repetition across sections, sentences an LLM would have to guess at. The worst lines — up to ten — each rewritten as one plain sentence. Fewer is fine: padding the list is the same failure as inventing a fact.
 
 Then a verdict in two sentences: reading only this file, could you answer a stranger's question about this person without inventing anything? If not, the single change that would fix it.
 
