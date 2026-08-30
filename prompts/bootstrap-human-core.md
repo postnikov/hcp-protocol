@@ -1,6 +1,10 @@
 # Bootstrap Your Human Core (with any LLM)
 
-Use this prompt with Claude, ChatGPT, or any capable LLM to build your Human Core files through conversation. The hosted version at [humancontext.pro](https://humancontext.pro) does this with a purpose-built interviewer, but the protocol is open — any LLM can do it.
+> **Deprecated.** This is the older, interview-shaped bootstrap: the model asks, you answer, one file at a time. It works, and it is kept here for anyone who prefers being asked — but it is no longer the recommended path. Being interviewed about yourself takes an hour and produces thinner answers than the writing you have already published.
+>
+> Start with **[`generate-my-hcp.md`](generate-my-hcp.md)** instead: it reads materials you already have, writes one `context.md` first, and asks at most five questions where the materials fall short. The agent packaging of the same flow is [`skills/hcp-generate/`](../skills/hcp-generate/SKILL.md).
+
+Use this prompt with Claude, ChatGPT, or any capable LLM to build your Human Core files through conversation. [humancontext.pro](https://humancontext.pro) ran a purpose-built interviewer for this until August 2026; it was retired because almost nobody finished one. The protocol is open — any LLM can still do it.
 
 ## How to Use
 

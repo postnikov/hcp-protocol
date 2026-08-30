@@ -4,7 +4,7 @@
 
 HCP is an open protocol for representing yourself as structured, machine-readable, continuously evolving context. Not a resume. Not a bio. A set of markdown files that tell AI agents — yours and everyone else's — who you are, how you speak, what you're working on, and how you decide.
 
-> 🌐 **[humancontext.pro](https://humancontext.pro)** — Build your HCP through a guided AI interview. Every published profile is a live MCP server + A2A agent card.
+> 🌐 **Build yours from what you have already written:** [`prompts/generate-my-hcp.md`](prompts/generate-my-hcp.md) for a chat, [`skills/hcp-generate/`](skills/hcp-generate/SKILL.md) for a coding agent. One file first — `context.md` — the rest is optional. A live personal MCP server to point your agent at: [postnikov.ai/mcp.html](https://postnikov.ai/mcp.html).
 
 ---
 
@@ -92,7 +92,10 @@ spec/
         ├── MANIFEST.md
         └── templates/         # 3 file templates
 prompts/
-└── bootstrap-human-core.md    # build your Human Core with any LLM
+├── generate-my-hcp.md         # 03 · from materials you already have — start here
+└── bootstrap-human-core.md    # deprecated — the older interview-shaped bootstrap
+skills/
+└── hcp-generate/              # the same flow as an agent skill (Claude Code, Codex)
 examples/
 └── max-postnikov/             # the author's real Human Core, flattened for publication
 ```
@@ -102,7 +105,7 @@ Templates are **exported directly from the production code** of [humancontext.pr
 ## Two Ways to Use HCP
 
 **Hosted — [humancontext.pro](https://humancontext.pro)**
-A guided AI interview (per-file, with the persona "Echo") builds your files. Every published profile gets:
+The guided interview is retired — you generate the files yourself with [`prompts/generate-my-hcp.md`](prompts/generate-my-hcp.md) and paste them in. Every published profile gets:
 - a public page at `humancontext.pro/p/{slug}`
 - an **MCP server** (`/api/profiles/{slug}/mcp/mcp`) with 8 tools — `ask_question`, `match_opportunity`, `get_contacts`, `suggest_update`, and more
 - an **A2A agent card** for agent-to-agent discovery
@@ -114,7 +117,7 @@ Connect your own profile to Claude Desktop:
 ```
 
 **Self-hosted — plain markdown**
-Copy `spec/human-core/templates/`, fill them in with any LLM using `prompts/bootstrap-human-core.md`, keep them in a git repo or your notes vault. Paste or mount them as context wherever you work with AI.
+Copy `spec/human-core/templates/`, fill them in with any capable model using [`prompts/generate-my-hcp.md`](prompts/generate-my-hcp.md), keep them in a git repo or your notes vault. Paste or mount them as context wherever you work with AI.
 
 ## Status
 
