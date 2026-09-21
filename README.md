@@ -80,6 +80,8 @@ Most people start with just `human-core/core/` — four files — and grow from 
 
 ```
 spec/
+├── v4/
+│   └── MANIFEST.md            # HCP v4 DRAFT — Context · Server · Discovery (not yet live)
 ├── human-core/
 │   ├── MANIFEST.md            # file set, layers, sensitivity, rubric
 │   └── templates/             # 10 file templates
@@ -122,6 +124,7 @@ Copy `spec/human-core/templates/`, fill them in with any capable model using [`p
 ## Status
 
 - Protocol: **v3** (Inside/Outside/Side architecture) — live in production
+- Draft: **v4** (Context · Server · Discovery, lite-first) — [`spec/v4/MANIFEST.md`](spec/v4/MANIFEST.md), under review
 - Earlier versions: v1 (single profile), v2 (mindset/portfolio two-layer). v2 file names (`IDENTITY`, `RISKS`, `DECISIONS`, `FAILURES`) are retired; their meaning moved into Human Core (`WHO`, `PATTERNS`, `BOUNDARIES`).
 
 ## License

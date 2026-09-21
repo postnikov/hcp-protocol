@@ -13,6 +13,7 @@
 README.md                 витрина протокола: архитектура inside/outside/side, 18 файлов, статус
 CONTRIBUTING.md           как предлагать правки в спеку
 spec/
+  v4/MANIFEST.md          ЧЕРНОВИК v4 (21.09.2026): Context · Server · Discovery + чек-лист соответствия; v3 не трогает
   human-core/
     MANIFEST.md           INSIDE: 10 файлов, слои core/identity/deep, sensitivity, рубрика
     templates/            10 шаблонов (core/ identity/ deep/)
@@ -39,7 +40,7 @@ postnikov.ai и **не расходится с ним**. Меняются тул
 | Репо | Роль |
 |---|---|
 | `~/Vibe/HCP` (`hcp-web/`) | продукт humancontext.pro: витрина Personal MCP + кабинет. **Шаблоны `spec/*/templates/` экспортируются оттуда из прод-кода** — спека и продукт не расходятся. Копия витрины: `hcp-web/content/showcase.ts` (там же промпты 01 «собери контекст-пак» и 02 «проаудируй его»). |
-| `~/Vibe/postnikov-mcp` | живой личный MCP-сервер: 7 тулз (5 read по файлам пака + `ask` + `leave_message`), контекст-пак в `pack/*.md`. Референс для «подними у себя». |
+| `~/Vibe/postnikov-mcp` | живой личный MCP-сервер: 9 тулз (5 read по файлам пака + `list_blueprints`/`get_blueprint` + `ask` + `leave_message`; состав собирается из файлов), личный слой в `context/` (в git не едет). Референс для «подними у себя»; публичный шаблон — `github.com/postnikov/hcp-server`. |
 | `~/Vibe/postnikov.ai/site` | сайт-источник правды, страница `mcp.astro` + `src/data/mcp.ts`, discovery-файлы (`llms.txt`, `index.json`, server-card). |
 
 ## Состояние продукта (август 2026)
@@ -53,7 +54,7 @@ postnikov.ai и **не расходится с ним**. Меняются тул
   написано открыто в секции «What not to build». В текстах репо не обещать
   ни хостинг, ни интервью.
 - Протокол: **v3** (inside/outside/side). v4 (Context + Server + Discovery) —
-  в работе у HQ.
+  черновик `spec/v4/MANIFEST.md` (analyst, 21.09.2026), ждёт ревью Codex и финала Max.
 - **Lite-first (решение Max 30.08):** 18 файлов — не обязательное требование
   стандарта. Вход — один `context.md`, дальше 1 → 2 → 3 → 4 по желанию.
   «18 или ничего» запрещено.
