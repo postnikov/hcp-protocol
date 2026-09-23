@@ -361,7 +361,7 @@ The checklist indexes the requirements above; it does not replace them. Each ite
 | Surface | Role | Observed |
 |---|---|---|
 | `https://postnikov.ai/mcp` — production endpoint | Reference Door | 2026-09-23, read-only probes: 9 tools, `get_profile` present, both eras answer; card valid against the registry schema; `llms.txt` names all 9 tools |
-| `~/Vibe/postnikov-mcp` at `2880706` — local reference code | Reference implementation | 59/59 existing tests pass; gaps in §6.3. Whether production runs exactly this commit was not established |
+| reference implementation (`postnikov-mcp`, commit `2880706`) | Reference implementation | 59/59 existing tests pass; gaps in §6.3. Whether production runs exactly this commit was not established |
 | `github.com/postnikov/hcp-server` — public template | Template | Not audited for this release |
 | `humancontext.pro` | Explains the standard; stores and exports v3 profiles | Not a Door under §3.10: its 8 profile tools put a model in the read path and include `suggest_update`, a visitor write. `/llms.txt` 404; `/.well-known/agent.json` is a registry of profile URLs, not an AgentCard |
 | this repository | The standard | README still leads with "18 files total" and the hosted paste-in flow |
