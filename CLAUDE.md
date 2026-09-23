@@ -13,7 +13,7 @@
 README.md                 витрина протокола: архитектура inside/outside/side, 18 файлов, статус
 CONTRIBUTING.md           как предлагать правки в спеку
 spec/
-  v4/MANIFEST.md          ЧЕРНОВИК v4 (21.09.2026): Context · Server · Discovery + чек-лист соответствия; v3 не трогает
+  v4/MANIFEST.md          ЧЕРНОВИК v4 v0.3 (23.09.2026, после ревью Astra): Context · Server · Discovery, чек-лист с классами доказательств, таблица gaps референса; v3 не трогает
   human-core/
     MANIFEST.md           INSIDE: 10 файлов, слои core/identity/deep, sensitivity, рубрика
     templates/            10 шаблонов (core/ identity/ deep/)
@@ -54,7 +54,7 @@ postnikov.ai и **не расходится с ним**. Меняются тул
   написано открыто в секции «What not to build». В текстах репо не обещать
   ни хостинг, ни интервью.
 - Протокол: **v3** (inside/outside/side). v4 (Context + Server + Discovery) —
-  черновик `spec/v4/MANIFEST.md` (analyst, 21.09.2026), ждёт ревью Codex и финала Max.
+  черновик `spec/v4/MANIFEST.md` v0.3 (analyst, 23.09.2026): ревью Astra пройдено, ждёт финала Max.
 - **Lite-first (решение Max 30.08):** 18 файлов — не обязательное требование
   стандарта. Вход — один `context.md`, дальше 1 → 2 → 3 → 4 по желанию.
   «18 или ничего» запрещено.
