@@ -1,6 +1,6 @@
 # HCP v4 — Context · Server · Discovery
 
-**Status:** DRAFT v0.3 (2026-09-23). Not yet the live protocol. v3 — [`spec/human-core/MANIFEST.md`](../human-core/MANIFEST.md) and [`spec/contexts/`](../contexts/README.md) — stays in force until this document is accepted.
+**Status:** RELEASE 4.0 (2026-09-23). The current protocol. v3 — [`spec/human-core/MANIFEST.md`](../human-core/MANIFEST.md) and [`spec/contexts/`](../contexts/README.md) — remains valid as Levels 3 and 4 of the Context layer, with names and aliases under §2.7.
 **Reference implementation:** [postnikov.ai/mcp](https://postnikov.ai/mcp.html); code: [`hcp-server`](https://github.com/postnikov/hcp-server). How the reference and this document relate is fixed in §6.1.
 **Scope:** what a person publishes (Context), what their server does (Server), how an agent finds it (Discovery), and how a claim of conformance is checked (§5).
 
@@ -11,8 +11,9 @@ MUST, SHOULD and MAY are used as in RFC 2119. `schema_version` inside a file is 
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-09-21 | First draft: three layers, conformance checklist, three open questions |
-| 0.2 | 2026-09-23 | Author's decisions: one lowercase file-name vocabulary with a v3 map; `leave_message` is MAY and `get_profile` the only MUST tool; wording from the reference page, structure from this repository |
-| 0.3 | 2026-09-23 | After the external review (Codex/Astra): conformance split by level and by layer (§5); one rule for high-sensitivity material, no consent exception (§2.5); a normative source for `get_profile` at Level 1 (§3.2); file reads, collection indexes and document reads get separate contracts (§3.3); context-aware v3 aliases (§2.7); token budget, operational writes, input validation, journal and descriptions made precise (§3.4–3.9); Discovery pinned to the registry schema and the MCP 2026-07-28 baseline, A2A moved to `agent-card.json` (§4); honest gap table for the reference (§6.3); every checklist item carries its evidence class |
+| 0.2 | 2026-09-23 | Author's decisions: lowercase names with a v3 map; `leave_message` MAY, `get_profile` the only MUST tool; wording from the reference page, structure from this repository |
+| 0.3 | 2026-09-23 | External review (Codex/Astra): conformance by level and layer with evidence classes; one high-sensitivity rule; Level-1 `get_profile`; separate read contracts; reference gap table |
+| **4.0** | 2026-09-23 | Accepted by the author as the release. Requirements identical to 0.3; only the status, this log and the words that called the document a draft changed |
 
 ---
 
@@ -301,7 +302,7 @@ One truth per domain: one canonical URL for the card and one for `llms.txt`. If 
 
 ## 5. Conformance
 
-A conformance claim MUST name the specification revision (e.g. "HCP v4, draft 0.3") and the layers assessed. Context is assessed on its own; a server is not needed for a conformant Context. A **complete HCP Door** passes §5.1 for its public projection, §5.2 and §5.3. Nothing above Level 1 is required, and neither is `ask` nor `leave_message`.
+A conformance claim MUST name the specification revision (e.g. "HCP 4.0") and the layers assessed. Context is assessed on its own; a server is not needed for a conformant Context. A **complete HCP Door** passes §5.1 for its public projection, §5.2 and §5.3. Nothing above Level 1 is required, and neither is `ask` nor `leave_message`.
 
 The checklist indexes the requirements above; it does not replace them. Each item names where it applies and the evidence class: **F** — the files, **R** — the public endpoint, **L** — a local fixture run of the same code, **O** — operator or source evidence. An item that was not assessed is "not assessed", not "pass".
 
@@ -361,13 +362,13 @@ The checklist indexes the requirements above; it does not replace them. Each ite
 |---|---|---|
 | `https://postnikov.ai/mcp` — production endpoint | Reference Door | 2026-09-23, read-only probes: 9 tools, `get_profile` present, both eras answer; card valid against the registry schema; `llms.txt` names all 9 tools |
 | `~/Vibe/postnikov-mcp` at `2880706` — local reference code | Reference implementation | 59/59 existing tests pass; gaps in §6.3. Whether production runs exactly this commit was not established |
-| `github.com/postnikov/hcp-server` — public template | Template | Not audited for this draft |
+| `github.com/postnikov/hcp-server` — public template | Template | Not audited for this release |
 | `humancontext.pro` | Explains the standard; stores and exports v3 profiles | Not a Door under §3.10: its 8 profile tools put a model in the read path and include `suggest_update`, a visitor write. `/llms.txt` 404; `/.well-known/agent.json` is a registry of profile URLs, not an AgentCard |
 | this repository | The standard | README still leads with "18 files total" and the hosted paste-in flow |
 
-### 6.3 Reference gaps against this draft
+### 6.3 Reference gaps against this specification
 
-Recorded from the external review of 2026-09-23 and re-checked in the code at `2880706`. None of them is shown to have leaked real private data.
+Recorded from the external review of 2026-09-23 and re-checked in the code at `2880706`. Closing them is tracked outside this document. None of them is shown to have leaked real private data.
 
 | Requirement | Reference today | Gap |
 |---|---|---|

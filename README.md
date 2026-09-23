@@ -1,100 +1,83 @@
 # 🧠 HCP — Human Context Protocol
 
-**Your structured self, for every AI agent you work with.**
+**Your context, written by you, readable by every AI agent — yours and everyone else's.**
 
-HCP is an open protocol for representing yourself as structured, machine-readable, continuously evolving context. Not a resume. Not a bio. A set of markdown files that tell AI agents — yours and everyone else's — who you are, how you speak, what you're working on, and how you decide.
+HCP is an open standard for describing a person to AI agents. It has three layers: the **Context** — markdown files you write about yourself; the **Server** — a personal MCP server, your door, that hands those files to any agent; and **Discovery** — three small files that let an agent find the door.
 
-> 🌐 **Build yours from what you have already written:** [`prompts/generate-my-hcp.md`](prompts/generate-my-hcp.md) for a chat, [`skills/hcp-generate/`](skills/hcp-generate/SKILL.md) for a coding agent. One file first — `context.md` — the rest is optional. A live personal MCP server to point your agent at: [postnikov.ai/mcp.html](https://postnikov.ai/mcp.html).
+You can stop at the first layer. One file, `context.md`, is a complete HCP Context.
+
+> 📄 **The specification:** [`spec/v4/MANIFEST.md`](spec/v4/MANIFEST.md) — HCP 4.0.
+> ✍️ **Write your context from what you have already published:** [`prompts/generate-my-hcp.md`](prompts/generate-my-hcp.md) for a chat, [`skills/hcp-generate/`](skills/hcp-generate/SKILL.md) for a coding agent.
+> 🚪 **A live door to point your agent at:** [postnikov.ai/mcp.html](https://postnikov.ai/mcp.html).
 
 ---
 
-## The Core Question: Whose Agent Is Reading?
+## Why this exists
 
-Every interaction you have is increasingly mediated by AI agents. HCP organizes your context by **audience**, not by data type:
+- **You repeat yourself to every AI tool.** A context you write once and connect everywhere ends that.
+- **Agents already look people up.** Without a source, they crawl a site and fill the gaps with guesses. With a door, they ask and get what you wrote.
+- **Instructions belong next to data.** Every file carries `for_agent` — a direct instruction to the agent reading it.
 
-```
-INSIDE — your own AI agents (Claude, ChatGPT, Cursor, ...)
-  Your agents should know you deeply.
-  → Human Core: 10 files, mixed sensitivity, built for daily AI tooling
+## Layer 1 — Context
 
-OUTSIDE — third-party agents evaluating you (recruiters, partners, investors)
-  External agents should assess your professional value clearly.
-  → HCP-pro: 5 files, public-friendly, built as an evidence layer
+Four levels. They are options, not a ladder: pick one and stop.
 
-SIDE — specific scenarios (speaking, future: entrepreneurship, sport, ...)
-  Domain data sets for specific evaluators.
-  → Speaker: 3 files; more contexts added as first-class branches
-```
+| Level | What you keep | Who reads it |
+|---|---|---|
+| **1 · Lite** | `context.md` — one file, up to five sections: who and now, services, channels, speaking, writing | Any agent |
+| **2 · Pack** | The same split into files: `who.md` (required), `now.md`, `speaking.md`, `services.md`, `channels.md`, `writing.md`, any `<topic>.md` | Any agent, usually through your door |
+| **3 · Human Core** | The v3 INSIDE set — `core/`, `identity/`, `deep/` — voice, goals, people, patterns, boundaries | Your own agents only. Never public |
+| **4 · Contexts** | The v3 branches `pro/` and `speaker/`, and future ones | Specific evaluators, once you publish a branch |
 
-The old resume question — *"What have you done?"* — still matters, but it's one context among several. The question HCP answers first is: **"What does an AI agent need to know to work with you well?"**
+What you publish is plain public fact: no prices, nothing about family, health or money, nothing under NDA, unverified claims marked `[? VERIFY]`. Files marked `high` sensitivity never go behind a public door.
 
-## Why This Exists
+File names are lowercase everywhere. The v3 files keep working: [`spec/human-core/`](spec/human-core/MANIFEST.md) and [`spec/contexts/`](spec/contexts/README.md) are Levels 3 and 4, and §2.7 of the spec maps every v3 name (`WHO.md` → `core/who.md`).
 
-- **You repeat yourself to every AI tool.** Claude doesn't know what ChatGPT knows. Every new chat starts from zero. Human Core is the context you write once and connect everywhere.
-- **AI agents are on both sides of every evaluation.** Employers screen with AI, candidates apply with AI. Unstructured PDFs are noise; structured context is signal.
-- **Instructions belong next to data.** Every YAML block in Human Core carries a `for_agent` field — a direct instruction to the consuming agent. No guessing.
+## Layer 2 — Server
 
-## File Architecture (18 files total)
+A door is an MCP server over streamable HTTP that serves your public files to any agent, with no key and no sign-up.
 
-```
-human-core/                    ← INSIDE: for your own AI agents
-├── core/
-│   ├── WHO.md                 # role, drive, values
-│   ├── VOICE.md               # how you speak, AI irritants
-│   ├── NOW.md                 # current focus
-│   └── GOALS.md               # where you're heading
-├── identity/
-│   ├── INFLUENCES.md          # books, people, ideas that shaped you
-│   ├── INTERESTS.md           # what pulls your attention
-│   └── PEOPLE.md              # who matters in your world
-├── deep/
-│   ├── PATTERNS.md            # decision-making and behavior patterns
-│   └── BOUNDARIES.md          # hard limits, what agents must not do
-└── META.md                    # auto-generated navigation for agents
+| Tool | Required | What it does |
+|---|---|---|
+| `get_profile` | **yes** — the only required tool | Returns `context.md`, or `who.md` + `now.md` |
+| `get_<topic>` | no | One per additional public file, declared only when the file exists |
+| `list_<collection>` / `get_<document>` | no | Documents you already publish elsewhere, read by URL |
+| `ask` | no, off by default | Answers from your public files only, under a daily budget you set. The only tool that costs money |
+| `leave_message` | no, recommended | A note lands in a queue you read. Nothing is published or auto-answered. Without it, your profile names a contact |
 
-hcp-pro/                       ← OUTSIDE: for external evaluators
-├── CAPABILITIES.md
-├── COLLABORATION.md
-├── PROJECTS.md
-├── TRACK_RECORD.md
-└── META.md                    # includes a routing matrix for evaluator agents
+A conforming server journals every call, validates every argument, and writes nothing a visitor sends except through `leave_message`. It never serves many people's context under one operator.
 
-speaker/                       ← SIDE: optional extension
-├── SPEAKER_TOPICS.md
-├── SPEAKER_STYLE.md
-└── SPEAKER_APPEARANCES.md
-```
+## Layer 3 — Discovery
 
-Most people start with just `human-core/core/` — four files — and grow from there.
+| File | Where |
+|---|---|
+| Server card | `/.well-known/mcp/server-card.json` — valid against the MCP registry schema, plus HCP fields checked against the live server |
+| `llms.txt` | `/llms.txt` — who you are, the endpoint, the connect command, every tool by name |
+| Human page | any URL — the connect command and what the server gives out and records |
 
-## Design Principles
+An A2A AgentCard is optional. The protocol baseline is MCP 2026-07-28.
 
-1. **Markdown + YAML, human-readable.** You can read, edit, and version your entire identity with a text editor and git.
-2. **`for_agent` instructions co-located with data.** Each YAML block tells the consuming agent how to use it — anti-"AI must guess".
-3. **Sensitivity levels per file.** `low` / `medium` / `high`. External agents get low+medium by default; `PEOPLE`, `PATTERNS`, `BOUNDARIES` require explicit consent.
-4. **Progression, not perfection.** Human Core files move `empty → draft → normalno → ponyatno → idealno` against an objective rubric. HCP-pro is deliberately simpler (`empty → draft → idealno`) — it's a working artifact, not an exam.
-5. **META is generated, never hand-written.** Navigation files are rebuilt on every save, listing only files that actually have content.
-6. **Contexts are extensible.** Speaker proves the pattern: a new context is a self-contained branch with its own manifest and templates, no changes to the core.
+## Conformance
 
-## Spec Layout (this repo)
+A claim names the revision ("HCP 4.0") and the layers checked. The checklist has **6 + 1** Context checks (one advisory), **12** Server checks and **5 + 1** Discovery checks (one conditional). Every check names its evidence: the files, the public endpoint, a local fixture run, or operator evidence. Not assessed is not a pass. Full list: §5 of the spec.
+
+## Reference implementation
+
+- **Live door:** [postnikov.ai/mcp](https://postnikov.ai/mcp.html) — nine tools, running since August 2026.
+- **Code and template:** [`hcp-server`](https://github.com/postnikov/hcp-server) — fork it, drop your files into `context/`, deploy. One file is enough to start: `who.md`, or `context.md` with one line of configuration (§3.2 of the spec).
+- **Known gaps.** The reference does not yet meet every requirement of 4.0: no sensitivity gate, no startup check for `get_profile`, argument types coerced rather than rejected, a token budget that can overshoot, a journal without redaction or rotation. The full table is §6.3 of the spec. None of these has been shown to leak private data.
+
+## Repository
 
 ```
 spec/
-├── v4/
-│   └── MANIFEST.md            # HCP v4 DRAFT — Context · Server · Discovery (not yet live)
-├── human-core/
-│   ├── MANIFEST.md            # file set, layers, sensitivity, rubric
-│   └── templates/             # 10 file templates
-└── contexts/
-    ├── README.md              # what a context is, how to add one
-    ├── pro/
-    │   ├── MANIFEST.md
-    │   └── templates/         # 5 file templates
-    └── speaker/
-        ├── MANIFEST.md
-        └── templates/         # 3 file templates
+├── v4/MANIFEST.md             # HCP 4.0 — Context · Server · Discovery, conformance, reference gaps
+├── human-core/                # v3 INSIDE set = Level 3 (manifest + 10 templates)
+└── contexts/                  # v3 branches = Level 4
+    ├── pro/                   #   5 templates, for external evaluators
+    └── speaker/               #   3 templates, for event organisers
 prompts/
-├── generate-my-hcp.md         # 03 · from materials you already have — start here
+├── generate-my-hcp.md         # write your context from your own materials — start here
 └── bootstrap-human-core.md    # deprecated — the older interview-shaped bootstrap
 skills/
 └── hcp-generate/              # the same flow as an agent skill (Claude Code, Codex)
@@ -102,30 +85,17 @@ examples/
 └── max-postnikov/             # the author's real Human Core, flattened for publication
 ```
 
-Templates are **exported directly from the production code** of [humancontext.pro](https://humancontext.pro) — the spec and the live product cannot drift.
+The v3 templates are exported from the production code of [humancontext.pro](https://humancontext.pro).
 
-## Two Ways to Use HCP
+## About humancontext.pro
 
-**Hosted — [humancontext.pro](https://humancontext.pro)**
-The guided interview is retired — you generate the files yourself with [`prompts/generate-my-hcp.md`](prompts/generate-my-hcp.md) and paste them in. Every published profile gets:
-- a public page at `humancontext.pro/p/{slug}`
-- an **MCP server** (`/api/profiles/{slug}/mcp/mcp`) with 8 tools — `ask_question`, `match_opportunity`, `get_contacts`, `suggest_update`, and more
-- an **A2A agent card** for agent-to-agent discovery
-
-Connect your own profile to Claude Desktop:
-
-```json
-{ "mcpServers": { "hcp-me": { "url": "https://humancontext.pro/api/profiles/{slug}/mcp/mcp" } } }
-```
-
-**Self-hosted — plain markdown**
-Copy `spec/human-core/templates/`, fill them in with any capable model using [`prompts/generate-my-hcp.md`](prompts/generate-my-hcp.md), keep them in a git repo or your notes vault. Paste or mount them as context wherever you work with AI.
+[humancontext.pro](https://humancontext.pro) explains the standard and stores the profiles published there under v3. It is not a door under 4.0: its profile tools put a model in the read path, and one of them takes suggested edits from visitors. Sign-up is closed; the guided interview it once offered is retired.
 
 ## Status
 
-- Protocol: **v3** (Inside/Outside/Side architecture) — live in production
-- Draft: **v4** (Context · Server · Discovery, lite-first) — [`spec/v4/MANIFEST.md`](spec/v4/MANIFEST.md), under review
-- Earlier versions: v1 (single profile), v2 (mindset/portfolio two-layer). v2 file names (`IDENTITY`, `RISKS`, `DECISIONS`, `FAILURES`) are retired; their meaning moved into Human Core (`WHO`, `PATTERNS`, `BOUNDARIES`).
+- **HCP 4.0** — current, [`spec/v4/MANIFEST.md`](spec/v4/MANIFEST.md) (2026-09-23).
+- **v3** (Inside / Outside / Side) — valid as Levels 3 and 4 of the Context layer.
+- Earlier: v1 (single profile), v2 (mindset / portfolio). v2 file names (`IDENTITY`, `RISKS`, `DECISIONS`, `FAILURES`) are retired; their meaning lives in Human Core (`core/who.md`, `deep/patterns.md`, `deep/boundaries.md`).
 
 ## License
 
