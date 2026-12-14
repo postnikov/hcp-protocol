@@ -10,10 +10,10 @@
 ## Что здесь лежит
 
 ```
-README.md                 главный вход: HCP 4.0 — три слоя, уровни Context, MUST-набор, Discovery, чек-лист, gaps референса
+README.md                 главный вход: HCP 4.1 — три слоя, уровни Context, introduction, MUST-набор, Discovery, чек-лист, gaps референса
 CONTRIBUTING.md           как предлагать правки в спеку
 spec/
-  v4/MANIFEST.md          HCP 4.0 — действующая спека (принята Max 23.09.2026): Context · Server · Discovery, чек-лист, gaps референса §6.3
+  v4/MANIFEST.md          HCP 4.1 — действующая спека (4.0 принята Max 23.09.2026, 4.1 — 14.12.2026, тип introduction §2.8): Context · Server · Discovery, чек-лист, gaps референса §6.3
   human-core/
     MANIFEST.md           INSIDE: 10 файлов, слои core/identity/deep, sensitivity, рубрика
     templates/            10 шаблонов (core/ identity/ deep/)
@@ -24,6 +24,7 @@ spec/
 prompts/                  промпты «собери себе HCP любой моделью»
 skills/                   агентные обёртки тех же промптов (Claude Code / Codex)
 examples/max-postnikov/   реальный Human Core автора, обезличенный для публикации
+examples/introduction/    пример файла знакомства (§2.8) на вымышленной персоне
 scratchpad/               рабочее, в git не едет (.gitignore)
 ```
 
@@ -53,7 +54,7 @@ postnikov.ai и **не расходится с ним**. Меняются тул
 - **Хостинг чужих серверов — похоронен** (решение 20.08), на витрине это
   написано открыто в секции «What not to build». В текстах репо не обещать
   ни хостинг, ни интервью.
-- Протокол: **HCP 4.0** (`spec/v4/MANIFEST.md`, принят Max 23.09.2026). v3 (inside/outside/side)
+- Протокол: **HCP 4.1** (`spec/v4/MANIFEST.md`; 4.0 принят Max 23.09.2026, 4.1 — решение Max 14.12.2026: тип файла `introduction` для своих агентов, приватный, для двери — high). v3 (inside/outside/side)
   живёт внутри него как Levels 3–4; v3-документы не правятся. Нормативные правки — только новой
   ревизией спеки с change-log; расхождение кода референса с нормой пишется в §6.3, а не в норму.
 - **Lite-first (решение Max 30.08):** 18 файлов — не обязательное требование

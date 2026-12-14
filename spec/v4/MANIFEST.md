@@ -1,6 +1,6 @@
 # HCP v4 — Context · Server · Discovery
 
-**Status:** RELEASE 4.0 (2026-09-23). The current protocol. v3 — [`spec/human-core/MANIFEST.md`](../human-core/MANIFEST.md) and [`spec/contexts/`](../contexts/README.md) — remains valid as Levels 3 and 4 of the Context layer, with names and aliases under §2.7.
+**Status:** RELEASE 4.1 (2026-12-14). The current protocol; 4.1 adds the introduction file (§2.8) to 4.0. v3 — [`spec/human-core/MANIFEST.md`](../human-core/MANIFEST.md) and [`spec/contexts/`](../contexts/README.md) — remains valid as Levels 3 and 4 of the Context layer, with names and aliases under §2.7.
 **Reference implementation:** [postnikov.ai/mcp](https://postnikov.ai/mcp.html); code: [`hcp-server`](https://github.com/postnikov/hcp-server). How the reference and this document relate is fixed in §6.1.
 **Scope:** what a person publishes (Context), what their server does (Server), how an agent finds it (Discovery), and how a claim of conformance is checked (§5).
 
@@ -13,7 +13,8 @@ MUST, SHOULD and MAY are used as in RFC 2119. `schema_version` inside a file is 
 | 0.1 | 2026-09-21 | First draft: three layers, conformance checklist, three open questions |
 | 0.2 | 2026-09-23 | Author's decisions: lowercase names with a v3 map; `leave_message` MAY, `get_profile` the only MUST tool; wording from the reference page, structure from this repository |
 | 0.3 | 2026-09-23 | External review (Codex/Astra): conformance by level and layer with evidence classes; one high-sensitivity rule; Level-1 `get_profile`; separate read contracts; reference gap table |
-| **4.0** | 2026-09-23 | Accepted by the author as the release. Requirements identical to 0.3; only the status, this log and the words that called the document a draft changed |
+| 4.0 | 2026-09-23 | Accepted by the author as the release. Requirements identical to 0.3; only the status, this log and the words that called the document a draft changed |
+| **4.1** | 2026-12-14 | Introduction file type, `context: introduction` (§2.8): dated one-line facts and up to 1 500 characters of rules in four modes, for a person's own agents; never public, high-sensitivity for a Door (§2.5); root path `introduction.md` reserved, an exception to the open topic set of §2.3; two Context checks, Ctx-7 and Ctx-8; one reference gap (§6.3). Reviewed by Codex/Astra before release. No other requirement changed |
 
 ---
 
@@ -38,6 +39,7 @@ Retired with v4: the guided interview as the way to produce files (replaced by [
 - **Public projection** — the part of the Context the person publishes: Level 1 or Level 2 files at the root, plus any Level-4 branch the person explicitly publishes. Everything else is private.
 - **Door** — the person's personal MCP server. It serves the public projection to any agent and names at least one way to reach the person.
 - **Own agent** — an agent working for the person. **Stranger's agent** — any other agent.
+- **Introduction** — a private file through which a person introduces themselves to their own agent (§2.8). Never part of the public projection.
 - **Level** — which shape of Context a person keeps. Levels are options, not a sequence: a person may keep Level 1 and a published `speaker/` branch without ever writing Level 3.
 
 ---
@@ -53,7 +55,7 @@ Retired with v4: the guided interview as the way to produce files (replaced by [
 | **3 · Human Core** | The v3 INSIDE set: `core/`, `identity/`, `deep/`, `meta.md` | Own agents only | Private. Never part of the public projection |
 | **4 · Contexts** | v3 OUTSIDE / SIDE branches: `pro/`, `speaker/`, further branches | Specific evaluators | Private until the person publishes a branch; a published branch joins the public projection |
 
-A person picks a level and stops there. Level 1 is a finished Context, and most people should live with it for a month before adding anything.
+A person picks a level and stops there. Level 1 is a finished Context, and most people should live with it for a month before adding anything. An introduction (§2.8) is not a level: a person may keep it alone or next to any level.
 
 ### 2.2 `context.md` (Level 1)
 
@@ -119,7 +121,7 @@ These apply to every file in the public projection (Levels 1, 2 and published Le
 
 A public Door MUST NOT expose high-sensitivity material — directly, through `ask`, through summaries, collections, discovery metadata or tool descriptions. Per-file consent does not override this: a public endpoint cannot tell an own agent from a stranger's agent by what the agent claims. Private access for own agents is outside the Door contract.
 
-High-sensitivity material is any file whose metadata says `sensitivity: high`, and the v3 files `identity/people.md`, `deep/patterns.md`, `deep/boundaries.md` whatever their metadata says. A person MAY publish a separately written, non-high public version of the same topic; moving or renaming a private file does not make it public. A Door MUST NOT fall back from a missing public file to a private one.
+High-sensitivity material is any file whose metadata says `sensitivity: high`, the v3 files `identity/people.md`, `deep/patterns.md`, `deep/boundaries.md`, and any introduction (§2.8), whatever their metadata says. A person MAY publish a separately written, non-high public version of the same topic; moving or renaming a private file does not make it public. A Door MUST NOT fall back from a missing public file to a private one.
 
 ### 2.6 Producing the files
 
@@ -148,6 +150,89 @@ Rules for an **HCP importer** (a tool that reads v3 material into v4 form; a Doo
 - `WHO.md` maps to `core/who.md`, never to the public `who.md`.
 - If an alias and its canonical path both exist with different content, the importer reports a conflict and overwrites neither.
 - Storage MAY use any collision-free key, provided distinct canonical paths round-trip without loss. Generated `meta.md` files are rebuilt by their own context's rules after import.
+
+### 2.8 Introduction (`introduction.md`)
+
+An introduction is the file a person gives their own agent when they start working together: a proactive assistant, a new chat, a new bot. Such agents do not take a file as an object. They import pasted text into their own memory, cut it into entries by their own rules, and keep standing rules on a separate surface. The introduction is shaped for that: dated one-line facts that survive being cut apart, and a short block of rules.
+
+It is private Context for own agents, not a level (§2.1).
+
+**Front matter.** A label of the source. A memory import is expected to drop it, so nothing an agent must know lives only here.
+
+```yaml
+---
+schema_version: 1            # required — format of this file
+file: introduction.md        # required
+context: introduction        # required
+person: <full name>          # required
+updated: <YYYY-MM-DD>        # required — the date the person last confirmed the file
+sensitivity: medium          # required; medium, or high under "Sensitive material" below
+---
+```
+
+`for_agent` MAY appear in the front matter. The lead carries the same instruction in prose, because a memory import keeps prose.
+
+**Body**, in this order:
+
+1. A heading that names the person: `# Introduction — <name>`.
+2. The lead, required: one or two sentences saying who introduces themselves to whom, that each line of Part 1 is a separate fact for memory, and that Part 2 holds standing rules. The lead is this file's `for_agent`.
+3. `## Part 1. Facts` — the sections below, in this order.
+4. `## Part 2. Rules` — the four lists below, in this order.
+
+| Part 1 section | Required | Holds |
+|---|---|---|
+| Who and now | **yes** | Name, what the person does, city, the main thing of these months |
+| How to talk to me | no | Language, tone, length of answers, what irritates the person in assistants' replies |
+| Goals and projects | no | Where the person is going in the coming months; projects in work |
+| People and organisations | no | Only people and organisations the person named: name, role, how to address or handle them |
+| Tools | no | Apps, mail, calendar and services the person uses |
+| Rhythm | no | What to report, how often, when not to disturb |
+| What not to remember | no | Topics the person asked the agent not to keep — topics only, no details |
+
+| Part 2 list | The agent |
+|---|---|
+| Do it yourself | acts without asking |
+| Only on my word | acts only when the person says so |
+| Ask first | proposes and waits for a yes |
+| Hand it to me | does not act; passes the matter to the person |
+
+A section or list with nothing in it is omitted, not padded; Part 2 is omitted when all four lists are. Inside the parts there are no tables, code blocks, nested lists or YAML, and sections do not open with `for_agent` blocks as they do in §2.2: a memory import stores all of these as text. Headings MAY be translated into the language of the file; their order and meaning stay.
+
+**Fact lines.** Every item of Part 1 is one list line holding one fact:
+
+- It starts with the month the person stated or last confirmed the fact, as `YYYY-MM — `: `- 2026-12 — Irina Solntseva runs product at Azulejo Pay.`
+- It names the person as in `person`, in any grammatical form, so that it reads alone once a memory import cuts it from its neighbours.
+- Every date and deadline inside it is absolute and carries the year: "by March 2027", "in June 2027", never "by summer" or "next month". A time of day names its time zone or city when the person gave one.
+- It states what is, not an absence: "no other projects" is not a fact.
+- The person's own wording is kept where it carries meaning.
+
+**Rules.** Part 2 is at most **1 500 characters**, counted in Unicode code points from the line after `## Part 2` to the end of the file, list headings included, so that the whole of it fits one instructions field. 1 500 is the smallest such field documented by proactive agents at the time of this revision. A rule is one short imperative line without a date. Rules hold actions; how to talk to the person lives in Part 1 and SHOULD NOT be repeated in Part 2.
+
+**Sensitive material.** The following are not included unless the person explicitly asked the agent to remember that specific item: health; money — income, debts, accounts, family finances; home address, phone numbers, document numbers; details of other people's lives beyond name, role and how to handle them. A general "remember everything" is not an explicit request for an item. Credentials — passwords, keys, one-time codes — are never included. A file that holds an item admitted under this exception MUST say `sensitivity: high`. What not to remember lists only the topics the person named; the restrictions of this paragraph apply anyway and are not copied there.
+
+**Said or confirmed.** Every line is something the person said or confirmed. The person reads the whole file, rules included, before it is delivered; a drafted rule the person did not confirm is not in the file. `[? VERIFY]` is not used here: a memory import would store the marker as part of a fact.
+
+**Language.** The language the person uses with the agent. §2.4 does not apply: an introduction is not in the public projection.
+
+**Privacy.** A file is an introduction if it says `context: introduction` or its path is `introduction.md`, whatever else its metadata says. An introduction is never part of the public projection. For a Door it is high-sensitivity material (§2.5).
+
+As an exception to §2.1 and §2.3, this revision reserves the root path `introduction.md` for introductions: it is never a Level-2 pack file. A public topic file kept at that path under 4.0 is renamed before a 4.1 conformance claim.
+
+**Relation to Level 3.** An introduction can be written on its own or condensed from Level 3:
+
+| Part 1 section | Level 3 source |
+|---|---|
+| Who and now | `core/who.md`, `core/now.md` |
+| How to talk to me | `core/voice.md` |
+| Goals and projects | `core/goals.md`, `core/now.md` |
+| People and organisations | `identity/people.md`, reduced to name, role and how to handle them |
+| Tools, Rhythm, What not to remember | No automatic mapping: the person states these for the introduction. `core/now.md` has a line on working rhythm, and `deep/boundaries.md` (high) a section on what not to remember; their private explanations are not copied |
+
+`deep/boundaries.md` holds the limits for agents, not the four modes of Part 2; the person states the rules. `identity/influences.md`, `identity/interests.md` and `deep/patterns.md` have no section here. A fact taken from Level 3 is dated by the month the person confirmed it for the introduction. Condensing does not change where the source may go: Level 3 stays private, and so does the introduction.
+
+**Delivery** (informative). Part 1 goes into the agent's memory import, or is the first message to a new agent with a request to remember it. Part 2 goes into the agent's rules or standing-instructions field. An agent that starts from the memory of the person's account should find the introduction there before it is created. Menu paths change from vendor to vendor and are not part of this document.
+
+**Producing the file.** §2.6 applies: no method is prescribed.
 
 ---
 
@@ -302,11 +387,11 @@ One truth per domain: one canonical URL for the card and one for `llms.txt`. If 
 
 ## 5. Conformance
 
-A conformance claim MUST name the specification revision (e.g. "HCP 4.0") and the layers assessed. Context is assessed on its own; a server is not needed for a conformant Context. A **complete HCP Door** passes §5.1 for its public projection, §5.2 and §5.3. Nothing above Level 1 is required, and neither is `ask` nor `leave_message`.
+A conformance claim MUST name the specification revision (e.g. "HCP 4.1") and the layers assessed. Context is assessed on its own; a server is not needed for a conformant Context. A **complete HCP Door** passes §5.1 for its public projection, §5.2 and §5.3. Nothing above Level 1 is required, and neither is `ask` nor `leave_message`.
 
 The checklist indexes the requirements above; it does not replace them. Each item names where it applies and the evidence class: **F** — the files, **R** — the public endpoint, **L** — a local fixture run of the same code, **O** — operator or source evidence. An item that was not assessed is "not assessed", not "pass".
 
-### 5.1 HCP-Context — 6 checks + 1 advisory
+### 5.1 HCP-Context — 8 checks + 1 advisory
 
 | ID | Applies to | Check | Evidence |
 |---|---|---|---|
@@ -316,6 +401,8 @@ The checklist indexes the requirements above; it does not replace them. Each ite
 | Ctx-4 | Public projection | The rules of §2.4 hold: no prices, no family / health / money, no address, no NDA'd names, no unshipped plans, `[? VERIFY]` on unverified content | F + human review |
 | Ctx-5 | Public projection | No high-sensitivity material (§2.5) | F |
 | Ctx-6 | Levels 3–4 | v3 content rules hold; paths follow §2.7; an importer resolves aliases without guessing and reports conflicts | F + L |
+| Ctx-7 | Introduction | Form of §2.8: front matter, lead, Part 1 with Who and now, sections and lists in order and none empty; every Part 1 item is one line that starts `YYYY-MM — `, names the person and dates any deadline with a year; Part 2 within 1 500 code points | F |
+| Ctx-8 | Introduction | Content of §2.8: restricted material only on the person's explicit request and then `sensitivity: high`; no credentials; What not to remember holds only the person's topics; every line said or confirmed by the person | F + human review + O (the person confirms the finished file and each restricted item they asked to keep; no interview transcript needs to be retained) |
 | Ctx-A | Public projection | Advisory: `updated` within 90 days | F |
 
 ### 5.2 HCP-Server — 12 checks
@@ -368,7 +455,7 @@ The checklist indexes the requirements above; it does not replace them. Each ite
 
 ### 6.3 Reference gaps against this specification
 
-Recorded from the external review of 2026-09-23 and re-checked in the code at `2880706`. Closing them is tracked outside this document. None of them is shown to have leaked real private data.
+Recorded from the external review of 2026-09-23 and re-checked in the code at `2880706`; the last row was added for 4.1 from the code at `c10808e`. At `c10808e` the reference already withholds root files marked `sensitivity: high` or carrying a private v3 name, so the first row describes `2880706` only. Closing the gaps is tracked outside this document. None of them is shown to have leaked real private data.
 
 | Requirement | Reference today | Gap |
 |---|---|---|
@@ -380,6 +467,7 @@ Recorded from the external review of 2026-09-23 and re-checked in the code at `2
 | §3.2 descriptions | Generic descriptions generated in code when the person wrote none | Allowed; the fallback needs to be documented |
 | §5.2 Srv-11 | The "nothing personal in code" test checks one fixture name in six files | Checks a name, not configurability |
 | §3.6 `leave_message` | Always declared, no switch to turn it off | Allowed (MAY); a read-only Door needs a template change |
+| §2.5 introduction (4.1) | At `c10808e`: root files withheld for `sensitivity: high` and for the three private v3 names; nothing checks `context: introduction` or the name `introduction.md` | An introduction marked `medium` and copied into `context/` would be served as `get_introduction` |
 
 ### 6.4 Divergences between this repository and the published surfaces
 

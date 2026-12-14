@@ -6,7 +6,7 @@ HCP is an open standard for describing a person to AI agents. It has three layer
 
 You can stop at the first layer. One file, `context.md`, is a complete HCP Context.
 
-> 📄 **The specification:** [`spec/v4/MANIFEST.md`](spec/v4/MANIFEST.md) — HCP 4.0.
+> 📄 **The specification:** [`spec/v4/MANIFEST.md`](spec/v4/MANIFEST.md) — HCP 4.1.
 > ✍️ **Write your context from what you have already published:** [`prompts/generate-my-hcp.md`](prompts/generate-my-hcp.md) for a chat, [`skills/hcp-generate/`](skills/hcp-generate/SKILL.md) for a coding agent.
 > 🚪 **A live door to point your agent at:** [postnikov.ai/mcp.html](https://postnikov.ai/mcp.html).
 
@@ -30,6 +30,8 @@ Four levels. They are options, not a ladder: pick one and stop.
 | **4 · Contexts** | The v3 branches `pro/` and `speaker/`, and future ones | Specific evaluators, once you publish a branch |
 
 What you publish is plain public fact: no prices, nothing about family, health or money, nothing under NDA, unverified claims marked `[? VERIFY]`. Files marked `high` sensitivity never go behind a public door.
+
+**Introduction.** A separate private file, `introduction.md`, for introducing yourself to your own agent — a proactive assistant, a new bot, a new chat. Part 1 is facts, one per line, each starting with a month and naming you, so every line survives a memory import that cuts the text apart. Part 2 is rules in four modes — do it yourself, only on my word, ask first, hand it to me — in at most 1 500 characters. Health, money and other people's lives stay out unless you ask the agent to remember a specific item. An introduction is never public. §2.8 of the spec; example: [`examples/introduction/`](examples/introduction/introduction.md).
 
 File names are lowercase everywhere. The v3 files keep working: [`spec/human-core/`](spec/human-core/MANIFEST.md) and [`spec/contexts/`](spec/contexts/README.md) are Levels 3 and 4, and §2.7 of the spec maps every v3 name (`WHO.md` → `core/who.md`).
 
@@ -59,13 +61,13 @@ An A2A AgentCard is optional. The protocol baseline is MCP 2026-07-28.
 
 ## Conformance
 
-A claim names the revision ("HCP 4.0") and the layers checked. The checklist has **6 + 1** Context checks (one advisory), **12** Server checks and **5 + 1** Discovery checks (one conditional). Every check names its evidence: the files, the public endpoint, a local fixture run, or operator evidence. Not assessed is not a pass. Full list: §5 of the spec.
+A claim names the revision ("HCP 4.1") and the layers checked. The checklist has **8 + 1** Context checks (one advisory), **12** Server checks and **5 + 1** Discovery checks (one conditional). Every check names its evidence: the files, the public endpoint, a local fixture run, or operator evidence. Not assessed is not a pass. Full list: §5 of the spec.
 
 ## Reference implementation
 
 - **Live door:** [postnikov.ai/mcp](https://postnikov.ai/mcp.html) — nine tools, running since August 2026.
 - **Code and template:** [`hcp-server`](https://github.com/postnikov/hcp-server) — fork it, drop your files into `context/`, deploy. One file is enough to start: `who.md`, or `context.md` with one line of configuration (§3.2 of the spec).
-- **Known gaps.** The reference does not yet meet every requirement of 4.0: no sensitivity gate, no startup check for `get_profile`, argument types coerced rather than rejected, a token budget that can overshoot, a journal without redaction or rotation. The full table is §6.3 of the spec. None of these has been shown to leak private data.
+- **Known gaps.** The reference does not yet meet every requirement of 4.1: a sensitivity gate that does not yet recognise an introduction file, no startup check for `get_profile`, argument types coerced rather than rejected, a token budget that can overshoot, a journal without redaction or rotation. The full table is §6.3 of the spec. None of these has been shown to leak private data.
 
 ## Repository
 
@@ -82,7 +84,8 @@ prompts/
 skills/
 └── hcp-generate/              # the same flow as an agent skill (Claude Code, Codex)
 examples/
-└── max-postnikov/             # the author's real Human Core, flattened for publication
+├── max-postnikov/             # the author's real Human Core, flattened for publication
+└── introduction/              # an introduction file (§2.8) for a fictional person
 ```
 
 The v3 templates are exported from the production code of [humancontext.pro](https://humancontext.pro).
@@ -93,7 +96,8 @@ The v3 templates are exported from the production code of [humancontext.pro](htt
 
 ## Status
 
-- **HCP 4.0** — current, [`spec/v4/MANIFEST.md`](spec/v4/MANIFEST.md) (2026-09-23).
+- **HCP 4.1** — current, [`spec/v4/MANIFEST.md`](spec/v4/MANIFEST.md) (2026-12-14): HCP 4.0 plus the introduction file (§2.8).
+- **HCP 4.0** — 2026-09-23: three layers, Lite-first levels, the Door contract, Discovery, conformance.
 - **v3** (Inside / Outside / Side) — valid as Levels 3 and 4 of the Context layer.
 - Earlier: v1 (single profile), v2 (mindset / portfolio). v2 file names (`IDENTITY`, `RISKS`, `DECISIONS`, `FAILURES`) are retired; their meaning lives in Human Core (`core/who.md`, `deep/patterns.md`, `deep/boundaries.md`).
 
