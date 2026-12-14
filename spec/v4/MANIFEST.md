@@ -467,7 +467,7 @@ Recorded from the external review of 2026-09-23 and re-checked in the code at `2
 | §3.2 descriptions | Generic descriptions generated in code when the person wrote none | Allowed; the fallback needs to be documented |
 | §5.2 Srv-11 | The "nothing personal in code" test checks one fixture name in six files | Checks a name, not configurability |
 | §3.6 `leave_message` | Always declared, no switch to turn it off | Allowed (MAY); a read-only Door needs a template change |
-| §2.5 introduction (4.1) | At `c10808e`: root files withheld for `sensitivity: high` and for the three private v3 names; nothing checks `context: introduction` or the name `introduction.md` | An introduction marked `medium` and copied into `context/` would be served as `get_introduction` |
+| §2.5 introduction (4.1) | Closed at `0adf2ca`: root files withheld for `sensitivity: high`, for the three private v3 names, and for `context: introduction` or the name `introduction.md`, whatever `sensitivity` says. Before it, at `c10808e`, an introduction marked `medium` and copied into `context/` would have been served as `get_introduction` | None. Covered by a test in the reference repository |
 
 ### 6.4 Divergences between this repository and the published surfaces
 

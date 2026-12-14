@@ -67,7 +67,7 @@ A claim names the revision ("HCP 4.1") and the layers checked. The checklist has
 
 - **Live door:** [postnikov.ai/mcp](https://postnikov.ai/mcp.html) — nine tools, running since August 2026.
 - **Code and template:** [`hcp-server`](https://github.com/postnikov/hcp-server) — fork it, drop your files into `context/`, deploy. One file is enough to start: `who.md`, or `context.md` with one line of configuration (§3.2 of the spec).
-- **Known gaps.** The reference does not yet meet every requirement of 4.1: a sensitivity gate that does not yet recognise an introduction file, no startup check for `get_profile`, argument types coerced rather than rejected, a token budget that can overshoot, a journal without redaction or rotation. The full table is §6.3 of the spec. None of these has been shown to leak private data.
+- **Known gaps.** The reference does not yet meet every requirement of 4.1: no startup check for `get_profile`, argument types coerced rather than rejected, a token budget that can overshoot, a journal without redaction or rotation. The full table is §6.3 of the spec. None of these has been shown to leak private data.
 
 ## Repository
 
